@@ -1,0 +1,3 @@
+atlas() {
+    python atlas/atlas.py "$1"
+}

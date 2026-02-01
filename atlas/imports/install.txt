@@ -1,0 +1,7 @@
+rich
+cryptography
+argon2-cffi
+rich
+requests
+localStoragePy
+psutil
