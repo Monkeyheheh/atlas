@@ -1,3 +1,7 @@
 atlas() {
     python atlas/atlas.py "$1"
 }
+
+atlasfast() {
+    python atlas/atlas_fast.py "$1"
+}

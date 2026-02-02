@@ -15,18 +15,37 @@ def preprocess_atlas(content):
         # Handle Atlas comments (-- to #)
         if stripped.startswith('--'):
             processed_lines.append(line.replace('--', '#', 1))
+        # Handle from imports
+        elif 'from ' in stripped and ' import ' in stripped:
+            processed_lines.append(line)
+        # Handle regular imports  
+        elif stripped.startswith('import '):
+            processed_lines.append(line)
         # Handle install keyword
         elif stripped.startswith('install '):
             module_name = stripped[8:].strip()
             if module_name:
-                # Generate Python code to install module if needed
+                # Special handling for known modules with different import names
+                import_mapping = {
+                    'argon2-cffi': 'argon2',
+                    'Pillow': 'PIL',
+                    'beautifulsoup4': 'bs4',
+                    'python-dateutil': 'dateutil',
+                    'msgpack-python': 'msgpack',
+                    'PyYAML': 'yaml'
+                }
+                
+                import_name = import_mapping.get(module_name, module_name.replace('-', '_'))
+                
+                # Generate Python import with auto-install fallback
                 install_code = f"""
 try:
-    __import__('{module_name}')
+    import {import_name}
 except ImportError:
     import subprocess
     import sys
     subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', '{module_name}'])
+    import {import_name}
 """
                 processed_lines.extend(install_code.strip().split('\n'))
         else:
@@ -58,10 +77,16 @@ def main():
         python_content = preprocess_atlas(atlas_content)
         
         # Execute the Python code with atlas functions in global namespace
-        exec_globals = {'__file__': os.path.abspath(atl_file)}
+        exec_globals = {
+            '__file__': os.path.abspath(atl_file),
+            '__name__': '__main__',
+            '__builtins__': __builtins__
+        }
         # Import atlas directly in the execution context
         exec('import sys; sys.path.insert(0, "/app")', exec_globals)
         exec('from atlas import *', exec_globals)
+        # Add common Python modules to globals for better compatibility
+        exec('import os, sys, json, re, math, random, time, datetime', exec_globals)
         exec(python_content, exec_globals)
         
     except FileNotFoundError:

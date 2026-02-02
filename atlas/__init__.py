@@ -131,6 +131,35 @@ try:
 except ImportError:
     def memory_usage():
         return {'error': 'psutil not installed'}
+# Advanced functions
+from .functions.base64_encode.base64_encode import base64_encode
+from .functions.base64_decode.base64_decode import base64_decode
+from .functions.url_encode.url_encode import url_encode
+from .functions.url_decode.url_decode import url_decode
+from .functions.md5_hash.md5_hash import md5_hash
+from .functions.sha1_hash.sha1_hash import sha1_hash
+from .functions.sha256_hash.sha256_hash import sha256_hash
+from .functions.bcrypt_hash.bcrypt_hash import bcrypt_hash
+from .functions.jwt_encode.jwt_encode import jwt_encode
+from .functions.jwt_decode.jwt_decode import jwt_decode
+from .functions.xml_parse.xml_parse import xml_parse
+from .functions.xml_create.xml_create import xml_create
+from .functions.yaml_load.yaml_load import yaml_load
+from .functions.yaml_save.yaml_save import yaml_save
+from .functions.ini_read.ini_read import ini_read
+from .functions.ini_write.ini_write import ini_write
+from .functions.qr_generate.qr_generate import qr_generate
+from .functions.password_strength.password_strength import password_strength
+from .functions.text_similarity.text_similarity import text_similarity
+from .functions.email_validate.email_validate import email_validate
+from .functions.phone_validate.phone_validate import phone_validate
+from .functions.credit_card_validate.credit_card_validate import credit_card_validate
+from .functions.weather_get.weather_get import weather_get
+from .functions.stock_price.stock_price import stock_price
+from .functions.crypto_price.crypto_price import crypto_price
+from .functions.news_fetch.news_fetch import news_fetch
+from .functions.task_schedule.task_schedule import task_schedule
+from .functions.notification_send.notification_send import notification_send
 
 # Define what gets exported with 'from atlas import *'
 __all__ = [
@@ -153,6 +182,13 @@ __all__ = [
     'format_date', 'days_between', 'is_email', 'is_url', 'validate_json', 'compress_text',
     'decompress_text', 'backup_file', 'log_message', 'get_env', 'set_env', 'ping_host',
     'get_ip', 'port_scan', 'system_info', 'disk_usage', 'memory_usage',
+    # Advanced Functions
+    'base64_encode', 'base64_decode', 'url_encode', 'url_decode', 'md5_hash', 'sha1_hash',
+    'sha256_hash', 'bcrypt_hash', 'jwt_encode', 'jwt_decode', 'xml_parse', 'xml_create',
+    'yaml_load', 'yaml_save', 'ini_read', 'ini_write', 'qr_generate', 'password_strength',
+    'text_similarity', 'email_validate', 'phone_validate', 'credit_card_validate',
+    'weather_get', 'stock_price', 'crypto_price', 'news_fetch', 'task_schedule',
+    'notification_send',
     # Console objects
     'ce', 'inp'
 ]
